@@ -1,74 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
-    <title>Sauce Hollandaise</title>
-    <link rel="stylesheet" type="text/css" href="../einzelrezepte.css">
-    <meta charset="utf-8" lang="de" name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sauce Hollandaise – Kochbuch</title>
+    <meta name="description" content="Rezept für Sauce Hollandaise: Zutaten zum Umrechnen und Zubereitung Schritt für Schritt.">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../rezepte.css">
+    <link rel="stylesheet" href="../einzelrezepte.css">
     <script src="../rezepte.js" defer></script>
 </head>
 <body>
-    <header><h1>Sauce Hollandaise</h1></header>
-    <nav>
-        <ul>
-            <li><a href="../index.html">Zurück</a></li>
-        </ul>
-    </nav>
-    <main>
-        <div class="flexbox a">
-            <img src="../bilder/sauce-hollandaise.jpg">
-            <div class="portionen">
-                <form>
-                    <label for="portionen">Portionen:</label>
-                    <input type="number" id="portionen" name="portionen" min="1" max="10" value="2">
-                    <input type="submit" value="Berechnen">
-                </form>
-                <div class="zutaten">
-                    <h3>Zutaten:</h3>
-                    <div class="flexbox b">
-                        <ul class="flexitem c">
-                            <li>0.5</li>
-                            <li>3</li>
-                            <li>4</li>
-                            <li>1</li>
-                            <li>100 ml</li>
-                            <li>100 ml</li>
-                            <li><span data-count>2</span> ml</li>
-                            <li><span data-weight>120</span> g</li>
-                            <li><span data-count>1</span> Prisen</li>
-                            <li><span data-count>2</span> Prisen</li>
-                            <li><span data-count>1</span> Prisen</li>
-                            <li><span data-count>0.25</span></li>
-                            <li><span data-count>3</span> Tropfen</li>
-                        </ul>    
-                        <ul class="flexitem d">
-                            <li>Schalotten</li>
-                            <li>Nelken</li>
-                            <li>Wacholderbeeren</li>
-                            <li>Lorbeerblatt</li>
-                            <li>Wasser</li>
-                            <li>Weißwein</li>
-                            <li>Eier</li>
-                            <li>Butter</li>
-                            <li>Zucker</li>
-                            <li>Salz</li>
-                            <li>Weißer Pfeffer</li> 
-                            <li>Zitronen</li>
-                            <li>Worcester Sauce</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="kochmodus-container">
-                <span>Kochmodus:</span>
-                <div id="kochmodusToggle" class="kochmodus-toggle" onclick="toggleKochmodus()">
-                    <div class="toggle-indicator"></div>
-                </div>
-            </div>
+    <header class="kopf">
+        <div class="kopf-text">
+            <a class="zurueck" href="../index.html">← Alle Rezepte</a>
+            <h1>Sauce Hollandaise</h1>
+            <dl class="zeiten">
+                <div><dt>Arbeitszeit</dt><dd>ca. 20 Minuten</dd></div>
+                <div><dt>Kochzeit</dt><dd>ca. 20 Minuten</dd></div>
+                <div><dt>Gesamtzeit</dt><dd>ca. 20 Minuten</dd></div>
+                <div><dt>Schwierigkeit</dt><dd>schwer</dd></div>
+            </dl>
         </div>
-        <div class="zubereitung">
-            <h3>Zubereitung:</h3>
-            <ol>
-                <li><strong>0.5 Schalotten</strong>,<strong> 3 Nelken</strong>,<strong> 4 Wacholderbeeren</strong>,<strong> 1 Lorbeerblatt</strong>,<strong> 100 ml Wasser</strong> und <strong>100 ml Weißwein</strong> in einem Topf auf mittlerer Hitze auf die Hälfte Reduzieren lassen.</li>
+        <img src="../bilder/sauce-hollandaise.jpg" alt="Sauce Hollandaise">
+    </header>
+
+    <main class="rezept">
+        <section class="zutaten-spalte">
+            <h2>Zutaten</h2>
+            <form class="portionen">
+                <label for="portionen">Portionen</label>
+                <div>
+                    <button type="button" aria-label="Eine Portion weniger">−</button>
+                    <input type="number" id="portionen" min="1" max="20" value="2" autocomplete="off">
+                    <button type="button" aria-label="Eine Portion mehr">+</button>
+                </div>
+            </form>
+            <ul class="zutaten">
+                <li><span class="menge">½</span> <span>Schalotte</span></li>
+                <li><span class="menge">3</span> <span>Nelken</span></li>
+                <li><span class="menge">4</span> <span>Wacholderbeeren</span></li>
+                <li><span class="menge">1</span> <span>Lorbeerblatt</span></li>
+                <li><span class="menge">100 ml</span> <span>Wasser</span></li>
+                <li><span class="menge">100 ml</span> <span>Weißwein</span></li>
+                <li><span class="menge"><span data-count>2</span></span> <span>Eigelb</span></li>
+                <li><span class="menge"><span data-weight>120</span> g</span> <span>Butter</span></li>
+                <li><span class="menge"><span data-count>1</span> <span data-ein="Prise" data-mehr="Prisen">Prise</span></span> <span>Zucker</span></li>
+                <li><span class="menge"><span data-count>2</span> <span data-ein="Prise" data-mehr="Prisen">Prisen</span></span> <span>Salz</span></li>
+                <li><span class="menge"><span data-count>1</span> <span data-ein="Prise" data-mehr="Prisen">Prise</span></span> <span>Weißer Pfeffer</span></li>
+                <li><span class="menge"><span data-count>0,25</span></span> <span><span data-ein="Zitrone" data-mehr="Zitronen">Zitrone</span></span></li>
+                <li><span class="menge"><span data-count>3</span> Tropfen</span> <span>Worcester Sauce</span></li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="zubereitung-kopf">
+                <h2>Zubereitung</h2>
+                <button type="button" class="kochmodus" role="switch" aria-checked="false">Kochmodus <i></i></button>
+            </div>
+            <p class="kochmodus-hinweis" role="status" hidden></p>
+            <ol class="schritte">
+                <li><strong>½ Schalotte</strong>, <strong>3 Nelken</strong>, <strong>4 Wacholderbeeren</strong>, <strong>1 Lorbeerblatt</strong>, <strong>100 ml Wasser</strong> und <strong>100 ml Weißwein</strong> in einem Topf auf mittlerer Hitze auf die Hälfte reduzieren lassen.</li>
                 <li>Die <strong>Weißweinreduktion</strong> durch ein feines Sieb geben und die <strong>Schalotten</strong>, <strong>Nelken</strong>, <strong>Wacholderbeeren</strong> und <strong>Lorbeerblatt</strong> entfernen.</li>
                 <li><strong><span data-weight>120</span> g Butter</strong> in einem kleinen Topf schmelzen lassen.</li>
                 <li>Einen kleinen Topf mit wenig Wasser (ca. 200 ml) aufstellen und nur leicht sieden lassen.</li>
@@ -76,10 +68,11 @@
                 <li>Die Schüssel nun über den Topf geben und mit gleichmäßigen Bewegungen im Handgelenk die Eiermasse rühren, bis sie immer heller, cremiger und luftiger wird. Die Hollandaise dabei immer mal wieder vom Wasserbad nehmen und kontrollieren, dass das Wasser im Topf nicht wallend kocht.</li>
                 <li>Die Soße ist fertig, wenn der Schneebesen tiefe Fugen beim Durchgleiten hinterlässt.</li>
                 <li>Die Soße vom Wasserbad nehmen und nun nach und nach die <strong>flüssige Butter</strong> unterrühren.</li>
-                <li>Mit <strong><span data-count>1</span> Prise Zucker</strong>, <strong><span data-count>2</span> Prisen Salz</strong>, <strong><span data-count>1</span> Prise weißem Pfeffer</strong>, dem Saft von <strong><span data-count>0.25</span> Zitronen</strong> und <strong><span data-count>3</span> Tropfen Worcester Sauce</strong> abschmecken.</li>
+                <li>Mit <strong><span data-count>1</span> <span data-ein="Prise" data-mehr="Prisen">Prise</span> Zucker</strong>, <strong><span data-count>2</span> <span data-ein="Prise" data-mehr="Prisen">Prisen</span> Salz</strong>, <strong><span data-count>1</span> <span data-ein="Prise" data-mehr="Prisen">Prise</span> weißem Pfeffer</strong>, dem Saft von <strong><span data-count>0,25</span> <span data-ein="Zitrone" data-mehr="Zitronen">Zitrone</span></strong> und <strong><span data-count>3</span> Tropfen Worcester Sauce</strong> abschmecken.</li>
             </ol>
-        </div>
+        </section>
     </main>
+
+    <footer><a class="zurueck" href="../index.html">← Alle Rezepte</a></footer>
 </body>
 </html>
-

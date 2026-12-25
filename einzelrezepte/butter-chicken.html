@@ -1,89 +1,76 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
-    <title>Butter Chicken</title>
-    <link rel="stylesheet" type="text/css" href="../einzelrezepte.css">
-    <meta charset="utf-8" lang="de" name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Butter Chicken – Kochbuch</title>
+    <meta name="description" content="Rezept für Butter Chicken: Zutaten zum Umrechnen und Zubereitung Schritt für Schritt.">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../rezepte.css">
+    <link rel="stylesheet" href="../einzelrezepte.css">
     <script src="../rezepte.js" defer></script>
 </head>
 <body>
-    <header><h1>Butter Chicken</h1></header>
-    <nav>
-        <ul>
-            <li><a href="../index.html">Zurück</a></li>
-        </ul>
-    </nav>
-    <main>
-        <div class="flexbox a">
-            <img src="../bilder/butter-chicken.jpg">
-            <div class="portionen">
-                <form>
-                    <label for="portionen">Portionen:</label>
-                    <input type="number" id="portionen" name="portionen" min="1" max="10" value="4">
-                    <input type="submit" value="Berechnen">
-                </form>
-                <div class="zutaten">
-                    <h3>Zutaten:</h3>
-                    <div class="flexbox b">
-                        <ul class="flexitem c">
-                            <li>1</li>
-                            <li>1</li>
-                            <li><span data-count>6</span></li>
-                            <li><span data-count>3</span></li>
-                            <li><span data-count>1</span></li>
-                            <li><span data-count>1</span></li>
-                            <li><span data-count>2</span> Zehen</li>
-                            <li><span data-count>2</span> Tl gehackt</li>
-                            <li><span data-weight>40</span> g</li>
-                            <li><span data-count>1</span> Dosen</li>
-                            <li><span data-weight>100</span> g</li>
-                            <li><span data-volume>50</span> ml</li>
-                            <li><span data-volume>500</span> ml</li>
-                            <li><span data-count>1</span> Tl</li>
-                            <li>etwas</li>
-                            <li><span data-count>1</span> Tl</li>
-                            <li><span data-count>3</span> Tl</li>
-                            <li><span data-count>1</span> Tl</li>
-                        </ul>    
-                        <ul class="flexitem d">
-                            <li>Zimtstange</li>
-                            <li>grüne Chili</li>
-                            <li>Kardamomkapseln</li>
-                            <li>Nelken</li>
-                            <li>Lorbeerblatt</li>
-                            <li>Zwiebeln</li>
-                            <li>Knoblauch</li>
-                            <li>Ingwer</li>
-                            <li>Cashewnüsse</li>
-                            <li>Stückige Tomaten</li>
-                            <li>Butter</li>
-                            <li>Sahne</li>
-                            <li>Wasser</li>
-                            <li>Zucker</li>
-                            <li>Salz</li>
-                            <li>Garam Masala</li>
-                            <li>Chilipulver</li>
-                            <li>Bockshornklee gemahlen</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="kochmodus-container">
-                <span>Kochmodus:</span>
-                <div id="kochmodusToggle" class="kochmodus-toggle" onclick="toggleKochmodus()">
-                    <div class="toggle-indicator"></div>
-                </div>
-            </div>
+    <header class="kopf">
+        <div class="kopf-text">
+            <a class="zurueck" href="../index.html">← Alle Rezepte</a>
+            <h1>Butter Chicken</h1>
+            <dl class="zeiten">
+                <div><dt>Arbeitszeit</dt><dd>ca. 10 Minuten</dd></div>
+                <div><dt>Kochzeit</dt><dd>ca. 20 Minuten</dd></div>
+                <div><dt>Gesamtzeit</dt><dd>ca. 30 Minuten</dd></div>
+                <div><dt>Schwierigkeit</dt><dd>normal</dd></div>
+            </dl>
         </div>
-        <div class="zubereitung">
-            <h3>Zubereitung:</h3>
-            <ol>
+        <img src="../bilder/butter-chicken.jpg" alt="Butter Chicken">
+    </header>
+
+    <main class="rezept">
+        <section class="zutaten-spalte">
+            <h2>Zutaten</h2>
+            <form class="portionen">
+                <label for="portionen">Portionen</label>
+                <div>
+                    <button type="button" aria-label="Eine Portion weniger">−</button>
+                    <input type="number" id="portionen" min="1" max="20" value="4" autocomplete="off">
+                    <button type="button" aria-label="Eine Portion mehr">+</button>
+                </div>
+            </form>
+            <ul class="zutaten">
+                <li><span class="menge"><span data-count>1</span></span> <span><span data-ein="Zimtstange" data-mehr="Zimtstangen">Zimtstange</span></span></li>
+                <li><span class="menge"><span data-count>1</span></span> <span><span data-ein="grüne Chili" data-mehr="grüne Chilis">grüne Chili</span></span></li>
+                <li><span class="menge"><span data-count>6</span></span> <span><span data-ein="Kardamomkapsel" data-mehr="Kardamomkapseln">Kardamomkapseln</span></span></li>
+                <li><span class="menge"><span data-count>3</span></span> <span><span data-ein="Nelke" data-mehr="Nelken">Nelken</span></span></li>
+                <li><span class="menge"><span data-count>1</span></span> <span><span data-ein="Lorbeerblatt" data-mehr="Lorbeerblätter">Lorbeerblatt</span></span></li>
+                <li><span class="menge"><span data-count>1</span></span> <span><span data-ein="Zwiebel" data-mehr="Zwiebeln">Zwiebel</span></span></li>
+                <li><span class="menge"><span data-count>2</span> <span data-ein="Zehe" data-mehr="Zehen">Zehen</span></span> <span>Knoblauch</span></li>
+                <li><span class="menge"><span data-count>2</span> TL</span> <span>Ingwer, gehackt</span></li>
+                <li><span class="menge"><span data-weight>40</span> g</span> <span>Cashewnüsse</span></li>
+                <li><span class="menge"><span data-count>1</span> <span data-ein="Dose" data-mehr="Dosen">Dose</span></span> <span>Stückige Tomaten</span></li>
+                <li><span class="menge"><span data-weight>100</span> g</span> <span>Butter</span></li>
+                <li><span class="menge"><span data-volume>50</span> ml</span> <span>Sahne</span></li>
+                <li><span class="menge"><span data-volume>500</span> ml</span> <span>Wasser</span></li>
+                <li><span class="menge"><span data-count>1</span> TL</span> <span>Zucker</span></li>
+                <li><span class="menge">etwas</span> <span>Salz</span></li>
+                <li><span class="menge"><span data-count>1</span> TL</span> <span>Garam Masala</span></li>
+                <li><span class="menge"><span data-count>3</span> TL</span> <span>Chilipulver</span></li>
+                <li><span class="menge"><span data-count>1</span> TL</span> <span>Bockshornklee gemahlen</span></li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="zubereitung-kopf">
+                <h2>Zubereitung</h2>
+                <button type="button" class="kochmodus" role="switch" aria-checked="false">Kochmodus <i></i></button>
+            </div>
+            <p class="kochmodus-hinweis" role="status" hidden></p>
+            <ol class="schritte">
                 <li>Eine Pfanne auf mittlerer bis hoher Hitze erhitzen.</li>
-                <li><strong><span data-count>6 </span>Kardamomkapseln</strong> andrücken und zusammen mit <strong><span data-count>1</span> grüne Chili</strong>, <strong><span data-count>1</span> Zimtstange</strong> und <strong><span data-count>3</span> Nelken</strong> für <strong>3–4 Minuten</strong> rösten.</li>
-                <li><strong><span data-weight>50</span> g Butter</strong> und <strong><span data-count>1</span> Lorbeerblatt</strong> hinzufügen und weitere <strong>2 Minuten</strong> rösten.</li>
-                <li>In der Zwischenzeit <strong><span data-count>1</span> Zwiebel</strong> würfeln. Aus <strong><span data-count>2</span> Knoblauchzehen</strong> und <strong>Ingwer</strong> eine Paste herstellen – entweder mit der Reibe oder der breiten Seite eines Messers zerdrücken.</li>
+                <li><strong><span data-count>6</span> <span data-ein="Kardamomkapsel" data-mehr="Kardamomkapseln">Kardamomkapseln</span></strong> andrücken und zusammen mit <strong><span data-count>1</span> <span data-ein="grüne Chili" data-mehr="grüne Chilis">grüne Chili</span></strong>, <strong><span data-count>1</span> <span data-ein="Zimtstange" data-mehr="Zimtstangen">Zimtstange</span></strong> und <strong><span data-count>3</span> <span data-ein="Nelke" data-mehr="Nelken">Nelken</span></strong> für <strong>3–4 Minuten</strong> rösten.</li>
+                <li><strong><span data-weight>50</span> g Butter</strong> und <strong><span data-count>1</span> <span data-ein="Lorbeerblatt" data-mehr="Lorbeerblätter">Lorbeerblatt</span></strong> hinzufügen und weitere <strong>2 Minuten</strong> rösten.</li>
+                <li>In der Zwischenzeit <strong><span data-count>1</span> <span data-ein="Zwiebel" data-mehr="Zwiebeln">Zwiebel</span></strong> würfeln. Aus <strong><span data-count>2</span> <span data-ein="Knoblauchzehe" data-mehr="Knoblauchzehen">Knoblauchzehen</span></strong> und <strong>Ingwer</strong> eine Paste herstellen – entweder mit der Reibe oder der breiten Seite eines Messers zerdrücken.</li>
                 <li>Die Gewürze aus der Butter entfernen. Nun die <strong>Zwiebel</strong> und die <strong>Knoblauch-Ingwer-Paste</strong> bei mittlerer Hitze in der Butter anschwitzen.</li>
-                <li>Mit <strong><span data-count>1</span> Dosen stückigen Tomaten</strong> ablöschen. Die Dosen zur Hälfte mit Wasser füllen, ausschwenken und ebenfalls in die Pfanne geben.</li>
+                <li>Mit <strong><span data-count>1</span> <span data-ein="Dose" data-mehr="Dosen">Dose</span> stückigen Tomaten</strong> ablöschen. Die Dosen zur Hälfte mit Wasser füllen, ausschwenken und ebenfalls in die Pfanne geben.</li>
                 <li>Alles für <strong>5–10 Minuten</strong> köcheln lassen.</li>
                 <li><strong><span data-weight>40</span> g Cashewnüsse</strong>, <strong><span data-count>3</span> TL Chilipulver</strong> und <strong><span data-count>1</span> TL Zucker</strong> hinzufügen. Die Sauce so lange einkochen lassen, bis sie am Boden leicht ansetzt.</li>
                 <li>Wenn die Sauce stark reduziert ist, <strong><span data-volume>500</span> ml Wasser</strong> hinzufügen, einmal aufkochen und im Mixer fein pürieren.</li>
@@ -91,8 +78,9 @@
                 <li>Mit <strong><span data-count>1</span> TL Garam Masala</strong>, <strong><span data-count>1</span> TL gemahlenem Bockshornklee</strong>, <strong>Salz</strong> und <strong>Butter</strong> abschmecken.</li>
                 <li>Zum Schluss mit <strong><span data-volume>50</span> ml Sahne</strong> verfeinern und warm servieren.</li>
             </ol>
-        </div>
+        </section>
     </main>
+
+    <footer><a class="zurueck" href="../index.html">← Alle Rezepte</a></footer>
 </body>
 </html>
-

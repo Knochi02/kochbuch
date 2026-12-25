@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bratensoße – Kochbuch</title>
+    <meta name="description" content="Rezept für Bratensoße: Zutaten zum Umrechnen und Zubereitung Schritt für Schritt.">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../rezepte.css">
+    <link rel="stylesheet" href="../einzelrezepte.css">
+    <script src="../rezepte.js" defer></script>
+</head>
+<body>
+    <header class="kopf">
+        <div class="kopf-text">
+            <a class="zurueck" href="../index.html">← Alle Rezepte</a>
+            <h1>Bratensoße</h1>
+            <dl class="zeiten">
+                <div><dt>Arbeitszeit</dt><dd>ca. 5 Minuten</dd></div>
+                <div><dt>Kochzeit</dt><dd>ca. 10 Minuten</dd></div>
+                <div><dt>Gesamtzeit</dt><dd>ca. 15 Minuten</dd></div>
+                <div><dt>Schwierigkeit</dt><dd>normal</dd></div>
+            </dl>
+        </div>
+        <img src="../bilder/bratensosse.jpg" alt="Bratensoße">
+    </header>
+
+    <main class="rezept">
+        <section class="zutaten-spalte">
+            <h2>Zutaten</h2>
+            <form class="portionen">
+                <label for="portionen">Portionen</label>
+                <div>
+                    <button type="button" aria-label="Eine Portion weniger">−</button>
+                    <input type="number" id="portionen" min="1" max="20" value="4" autocomplete="off">
+                    <button type="button" aria-label="Eine Portion mehr">+</button>
+                </div>
+            </form>
+            <ul class="zutaten">
+                <li><span class="menge"><span data-count>1</span></span> <span>kleine <span data-ein="Zwiebel" data-mehr="Zwiebeln">Zwiebel</span></span></li>
+                <li><span class="menge"><span data-count>0,5</span> EL</span> <span>Tomatenmark</span></li>
+                <li><span class="menge"><span data-weight>60</span> g</span> <span>Butter, plus etwas zum Anschwitzen</span></li>
+                <li><span class="menge"><span data-count>2</span> Schluck</span> <span>Rotwein</span></li>
+                <li><span class="menge"><span data-count>2</span> Schluck</span> <span>Portwein</span></li>
+                <li><span class="menge"><span data-volume>350</span>–<span data-volume>500</span> ml</span> <span>Brühe nach Wahl</span></li>
+                <li><span class="menge"><span data-count>2</span>–<span data-count>3</span></span> <span><span data-ein="Lorbeerblatt" data-mehr="Lorbeerblätter">Lorbeerblätter</span></span></li>
+                <li><span class="menge"><span data-count>1</span></span> <span><span data-ein="Nelke" data-mehr="Nelken">Nelke</span></span></li>
+                <li><span class="menge">etwas</span> <span>Pfeffer</span></li>
+                <li><span class="menge">etwas</span> <span>Wacholderbeeren</span></li>
+                <li><span class="menge">optional</span> <span>Thymian, Rosmarin oder Petersilie</span></li>
+                <li><span class="menge"><span data-count>1</span> EL</span> <span>Ketjap Manis</span></li>
+                <li><span class="menge"><span data-count>2</span> EL</span> <span>Sojasauce</span></li>
+                <li><span class="menge">optional</span> <span>Stärke zum Binden</span></li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="zubereitung-kopf">
+                <h2>Zubereitung</h2>
+                <button type="button" class="kochmodus" role="switch" aria-checked="false">Kochmodus <i></i></button>
+            </div>
+            <p class="kochmodus-hinweis" role="status" hidden></p>
+            <ol class="schritte">
+                <li><strong><span data-count>1</span> kleine <span data-ein="Zwiebel" data-mehr="Zwiebeln">Zwiebel</span></strong> schneiden und in einem kleinen Topf mit etwas <strong>Butter</strong> glasig anbraten. <strong><span data-count>0,5</span> EL Tomatenmark</strong> kurz mitrösten.</li>
+                <li><strong>Pfeffer</strong>, <strong>Wacholderbeeren</strong>, <strong><span data-count>1</span> <span data-ein="Nelke" data-mehr="Nelken">Nelke</span></strong>, <strong><span data-count>2</span>–<span data-count>3</span> <span data-ein="Lorbeerblatt" data-mehr="Lorbeerblätter">Lorbeerblätter</span></strong> und nach Belieben <strong>Kräuter</strong> dazugeben und kurz mitrösten, damit sie ihr Aroma entfalten.</li>
+                <li>Mit <strong><span data-count>2</span> Schluck Rotwein</strong> und <strong><span data-count>2</span> Schluck Portwein</strong> ablöschen. Die Hitze hochdrehen und fast vollständig einkochen lassen, bis der Portwein zu karamellisieren beginnt.</li>
+                <li><strong><span data-volume>350</span>–<span data-volume>500</span> ml Brühe</strong> angießen und mindestens um die <strong>Hälfte</strong> einkochen lassen.</li>
+                <li>Die Soße durch ein feines Sieb gießen. <strong><span data-count>1</span> EL Ketjap Manis</strong> und <strong><span data-count>2</span> EL Sojasauce</strong> unterrühren.</li>
+                <li>Bei Bedarf mit etwas <strong>Stärke</strong> binden. Zum Schluss <strong><span data-weight>60</span> g Butter</strong> einrühren, bis die Soße glänzt.</li>
+            </ol>
+            <p class="tipp">Rezept nach Tim Armann (Brot mit Ei). Für eine vegane Soße Gemüsebrühe und pflanzliche Butter nehmen.</p>
+        </section>
+    </main>
+
+    <footer><a class="zurueck" href="../index.html">← Alle Rezepte</a></footer>
+</body>
+</html>

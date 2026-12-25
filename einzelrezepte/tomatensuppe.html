@@ -1,73 +1,71 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
-    <title>Tomatensuppe</title>
-    <link rel="stylesheet" type="text/css" href="../einzelrezepte.css">
-    <meta charset="utf-8" lang="de" name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tomatensuppe – Kochbuch</title>
+    <meta name="description" content="Rezept für Tomatensuppe: Zutaten zum Umrechnen und Zubereitung Schritt für Schritt.">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../rezepte.css">
+    <link rel="stylesheet" href="../einzelrezepte.css">
     <script src="../rezepte.js" defer></script>
 </head>
 <body>
-    <header><h1>Tomatensuppe</h1></header>
-    <nav>
-        <ul>
-            <li><a href="../index.html">Zurück</a></li>
-        </ul>
-    </nav>
-    <main>
-        <div class="flexbox a">
-            <img src="../bilder/tomatensuppe.jpg">
-            <div class="portionen">
-                <form>
-                    <label for="portionen">Portionen:</label>
-                    <input type="number" id="portionen" name="portionen" min="1" max="10" value="4">
-                    <input type="submit" value="Berechnen">
-                </form>
-                <div class="zutaten">
-                    <h3>Zutaten:</h3>
-                    <div class="flexbox b">
-                        <ul class="flexitem c">
-                            <li><span data-weight>1</span> kg</li>
-                            <li><span data-count>1</span></li>
-                            <li><span data-count>1</span> Zehen</li>
-                            <li><span data-volume>600</span> ml</li>
-                            <li><span data-volume>100</span> ml</li>
-                            <li><span data-volume>30</span> ml</li>
-                            <li><br></li>
-                            <li><br></li>
-                            <li><br></li>
-                        </ul>
-                        <ul class="flexitem d">
-                            <li>Tomaten</li>
-                            <li>Zwiebeln</li>
-                            <li>Knoblauch</li>
-                            <li>Gemüsebrühe</li>
-                            <li>Sahne</li>
-                            <li>Olivenöl</li>
-                            <li>Salz</li>
-                            <li>Pfeffer</li>
-                            <li>Basilikum</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="kochmodus-container">
-                <span>Kochmodus:</span>
-                <div id="kochmodusToggle" class="kochmodus-toggle" onclick="toggleKochmodus()">
-                    <div class="toggle-indicator"></div>
-                </div>
-            </div>
+    <header class="kopf">
+        <div class="kopf-text">
+            <a class="zurueck" href="../index.html">← Alle Rezepte</a>
+            <h1>Tomatensuppe</h1>
+            <dl class="zeiten">
+                <div><dt>Arbeitszeit</dt><dd>ca. 20 Minuten</dd></div>
+                <div><dt>Kochzeit</dt><dd>ca. 10 Minuten</dd></div>
+                <div><dt>Gesamtzeit</dt><dd>ca. 30 Minuten</dd></div>
+                <div><dt>Schwierigkeit</dt><dd>einfach</dd></div>
+            </dl>
         </div>
-        <div class="zubereitung">
-            <h3>Zubereitung:</h3>
-            <ol>
-                <li><strong><span data-count>1</span> Zwiebeln</strong> und <strong><span data-count>1</span> Knoblauchzehen</strong> schälen und schneiden.</li>
-                <li><strong><span data-volume>30</span> ml Olivenöl</strong> in einem Topf erhitzen und die <strong>Zwiebeln</strong> und den <strong>Knoblauch</strong> darin glasig dünsten.</li> 
+        <img src="../bilder/tomatensuppe.jpg" alt="Tomatensuppe">
+    </header>
+
+    <main class="rezept">
+        <section class="zutaten-spalte">
+            <h2>Zutaten</h2>
+            <form class="portionen">
+                <label for="portionen">Portionen</label>
+                <div>
+                    <button type="button" aria-label="Eine Portion weniger">−</button>
+                    <input type="number" id="portionen" min="1" max="20" value="4" autocomplete="off">
+                    <button type="button" aria-label="Eine Portion mehr">+</button>
+                </div>
+            </form>
+            <ul class="zutaten">
+                <li><span class="menge"><span data-weight>1</span> kg</span> <span>Tomaten</span></li>
+                <li><span class="menge"><span data-count>1</span></span> <span><span data-ein="Zwiebel" data-mehr="Zwiebeln">Zwiebel</span></span></li>
+                <li><span class="menge"><span data-count>1</span> <span data-ein="Zehe" data-mehr="Zehen">Zehe</span></span> <span>Knoblauch</span></li>
+                <li><span class="menge"><span data-volume>600</span> ml</span> <span>Gemüsebrühe</span></li>
+                <li><span class="menge"><span data-volume>100</span> ml</span> <span>Sahne</span></li>
+                <li><span class="menge"><span data-volume>30</span> ml</span> <span>Olivenöl</span></li>
+                <li><span class="menge"></span> <span>Salz</span></li>
+                <li><span class="menge"></span> <span>Pfeffer</span></li>
+                <li><span class="menge"></span> <span>Basilikum</span></li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="zubereitung-kopf">
+                <h2>Zubereitung</h2>
+                <button type="button" class="kochmodus" role="switch" aria-checked="false">Kochmodus <i></i></button>
+            </div>
+            <p class="kochmodus-hinweis" role="status" hidden></p>
+            <ol class="schritte">
+                <li><strong><span data-count>1</span> <span data-ein="Zwiebel" data-mehr="Zwiebeln">Zwiebel</span></strong> und <strong><span data-count>1</span> <span data-ein="Knoblauchzehe" data-mehr="Knoblauchzehen">Knoblauchzehe</span></strong> schälen und schneiden.</li>
+                <li><strong><span data-volume>30</span> ml Olivenöl</strong> in einem Topf erhitzen und die <strong>Zwiebeln</strong> und den <strong>Knoblauch</strong> darin glasig dünsten.</li>
                 <li><strong><span data-weight>1</span> kg Tomaten</strong> waschen, vierteln und hinzufügen.</li>
                 <li><strong><span data-volume>600</span> ml Gemüsebrühe</strong> angießen und alles ca. <strong>10 Minuten</strong> köcheln lassen.</li>
                 <li>Die Suppe pürieren, durch ein feines Sieb geben und <strong><span data-volume>100</span> ml Sahne</strong> hinzufügen.</li>
                 <li>Mit <strong>Salz</strong>, <strong>Pfeffer</strong> und <strong>Basilikum</strong> abschmecken.</li>
             </ol>
-        </div>
+        </section>
     </main>
+
+    <footer><a class="zurueck" href="../index.html">← Alle Rezepte</a></footer>
 </body>
 </html>

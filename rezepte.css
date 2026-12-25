@@ -1,197 +1,296 @@
+/* Gemeinsames Aussehen + Startseite. Die Rezeptseiten laden zusätzlich einzelrezepte.css */
 
-body, html {
-    font-family: Arial, Helvetica, sans-serif;
+@font-face {
+    font-family: "Caprasimo";
+    src: url("schriften/caprasimo.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Figtree";
+    src: url("schriften/figtree.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+/* Farben: hier zentral ändern */
+:root {
+    color-scheme: light dark;
+    --kuerbis: #ffb91f;      /* Farbfläche oben */
+    --auf-kuerbis: #34122b;  /* Schrift auf der Farbfläche */
+    --tomate: #cf2e17;       /* Akzent */
+    --grund: #ffffff;
+    --schrift: #34122b;
+    --leise: #75586e;
+    --linie: #e6dce3;
+    --flaeche: #f7f1f5;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --kuerbis: #f0a80f;
+        --tomate: #ff7a5c;
+        --grund: #1f0d1a;
+        --schrift: #f8edf4;
+        --leise: #c3a5b9;
+        --linie: #4a2c41;
+        --flaeche: #2f1728;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
     margin: 0;
-    padding: 0;
-    border: 0;
-    background-image: url("bilder/gewürze.jpg") ;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    background: var(--grund);
+    color: var(--schrift);
+    font: 17px/1.55 "Figtree", system-ui, sans-serif;
+    overflow-x: clip;
 }
 
-header {
+h1, h2, h3 {
+    font-family: "Caprasimo", Georgia, serif;
+    font-weight: 400;
+    line-height: 1.08;
     margin: 0;
-    padding: 10px;
-    color: #ffffff;
-    background-color: hsl(39, 75%, 75%);
-    text-align: center;
-}
-
-a {
-    text-decoration: none;
-    color: black;
-}
-
-nav a:hover{
-    color:rgb(27, 108, 214)
-}
-
-
-.flexbox {
-    display: flex;
-    flex-direction: column;
-    width: 280px;
-    border: black solid 1px;
-    margin: 50px auto;
-    border-radius: 5px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    transition: transform 0.3s ease;
-}
-
-.flexbox:hover {
-    transform: scale(1.03);
+    text-wrap: balance;
 }
 
 img {
-    width: 280px;
-    height: 210px;
-    overflow: hidden;
+    display: block;
+    width: 100%;
+    object-fit: cover;
 }
 
-.flexbox ul {
-    text-align: left;
-    list-style: none;
-    padding-left: 20px;
-    line-height: 2.0;
+a {
+    color: inherit;
 }
 
-.flexbox h3 {
-    text-align: center;
-    font-size: 25px;
+button, input {
+    font: inherit;
+    color: inherit;
 }
 
-.a {
-    background-color: hsl(69, 75%, 82%)
+:focus-visible {
+    outline: 3px solid var(--tomate);
+    outline-offset: 3px;
 }
 
-.b {
-    background-color: hsl(39, 75%, 82%)
+[hidden] {
+    display: none !important;
 }
 
-.c {
-    background-color: hsl(234, 76%, 82%)
-}
-.d{
-    background-color: hsl(0, 76%, 82%)
+main, footer {
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: max(5vw, 18px);
 }
 
-.beschreibung {
+footer {
+    margin-top: 72px;
+    padding-block: 28px 40px;
+    color: var(--leise);
+}
+
+/* ---------- Startseite ---------- */
+
+.start {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    min-height: min(56vh, 520px);
+    background: var(--kuerbis);
+    color: var(--auf-kuerbis);
+}
+
+.start-text {
+    align-self: center;
+    padding: 48px 24px 48px max(5vw, 18px, calc((100vw - 1360px) / 2 + 5vw));
+}
+
+.start h1 {
+    font-size: clamp(48px, 6.4vw, 92px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+}
+
+.start p {
+    margin: 18px 0 26px;
+    font-size: 19px;
+}
+
+.start-bild {
+    height: 100%;
+    max-height: 640px;
+    object-position: center 35%;
+}
+
+.suche {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: 54px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 27px;
+    background: #fff;
+    color: #34122b;
+}
+
+.suche::placeholder {
+    color: #75586e;
+    opacity: 1;
+}
+
+.start :focus-visible {
+    outline-color: var(--auf-kuerbis);
+}
+
+.filter {
     display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-block: 34px 26px;
 }
 
-.ueberkategorie {
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 70px;
+.filter button {
+    min-height: 44px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 22px;
+    background: var(--flaeche);
+    font-weight: 600;
+    cursor: pointer;
 }
 
-main {
-    background-color: rgb(248, 234, 214);
+.filter button:hover {
+    background: var(--linie);
 }
 
-nav {
-    height: 300px;
-    overflow-y: scroll;
-    overflow-x: hidden;
-    background-color: rgb(221, 220, 220);
-    border: solid 1px black;
-    font-size: 20px;
+.filter button[aria-pressed="true"] {
+    background: var(--schrift);
+    color: var(--grund);
 }
 
-h1 {
-    border: solid 2px rgb(255, 255, 255);
-    margin: 0 40px;
-    padding: 10px;
-    border-radius: 10px;
+.rezepte {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    gap: 36px 24px;
 }
 
-h2 {
-    text-align: center;
-    padding-top: 30px;
-    border-top: solid 1px black;
-    font-size: 40px;
+.karte {
+    color: inherit;
+    text-decoration: none;
+    scroll-margin-top: 24px;
 }
 
-@media (min-width: 1550px) {
-
-    .ueberkategorie {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-        grid-template-rows: auto;
-        }
-    
-        main {
-            margin: 40px;
-            padding: 10px;
-        }
-    
-        nav {
-            width: 300px;
-            margin: 40px;
-        }
-
-        h1 {
-            font-size: 50px;
-        }    
-    
-        h2 {
-            margin-bottom: 50px;
-        }
-
+.karte .bild {
+    height: 230px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--flaeche);
 }
 
-@media (min-width: 970px) and (max-width: 1550px) {
-
-    .ueberkategorie {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        grid-template-rows: auto;
-        }
-    
-        main {
-            margin: 40px;
-            padding: 10px;
-        }
-    
-        nav {
-            width: 300px;
-            margin: 40px;
-        }
-
-        h1 {
-            font-size: 50px;
-        }    
-    
-        h2 {
-            margin-bottom: 50px;
-        }
+.karte img {
+    height: 100%;
+    transition: transform 0.4s ease;
 }
 
-@media (max-width: 970px) {
-
-    .ueberkategorie {
-        margin-bottom: 70px;
-        }
-
-        main {
-            margin: 20px;
-            padding: 5px;
-        }
-    
-        nav {
-            width: auto;
-            margin: 20px;
-        }
-
-        h1 {
-            font-size: 30px;
-        }
-
-        h2 {
-            margin-bottom: 20px;
-        }
-    
+.karte:hover img {
+    transform: scale(1.04);
 }
 
+.karte h2 {
+    margin-top: 14px;
+    font-size: 23px;
+}
 
+.karte:hover h2 {
+    color: var(--tomate);
+}
+
+.karte p {
+    margin: 4px 0 0;
+    color: var(--leise);
+}
+
+/* Doppelt breite Karte, nur solange alle Rezepte sichtbar sind */
+.rezepte:not(.gefiltert) .karte.gross {
+    grid-column: span 2;
+}
+
+.nichts {
+    padding: 24px 0;
+    font-size: 19px;
+}
+
+@media (max-width: 1080px) {
+    .rezepte {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .start {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .start-bild {
+        order: -1;
+        height: 210px;
+    }
+
+    .start-text {
+        padding: 28px 18px 34px;
+    }
+
+    .start p {
+        margin: 12px 0 20px;
+    }
+
+    .suche {
+        max-width: none;
+    }
+
+    .filter {
+        padding-block: 24px 20px;
+    }
+
+    .rezepte {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 14px;
+    }
+
+    .karte .bild {
+        height: 150px;
+    }
+
+    .karte.gross .bild {
+        height: 200px;
+    }
+
+    .karte h2 {
+        margin-top: 10px;
+        font-size: 19px;
+        hyphens: auto;
+    }
+
+    .karte p {
+        font-size: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

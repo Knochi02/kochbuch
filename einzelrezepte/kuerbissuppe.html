@@ -1,69 +1,68 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
-    <title>Kürbissuppe</title>
-    <link rel="stylesheet" type="text/css" href="../einzelrezepte.css">
-    <meta charset="utf-8" lang="de" name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kürbissuppe – Kochbuch</title>
+    <meta name="description" content="Rezept für Kürbissuppe: Zutaten zum Umrechnen und Zubereitung Schritt für Schritt.">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../rezepte.css">
+    <link rel="stylesheet" href="../einzelrezepte.css">
     <script src="../rezepte.js" defer></script>
 </head>
 <body>
-    <header><h1>Kürbissuppe</h1></header>
-    <nav>
-        <ul>
-            <li><a href="../index.html">Zurück</a></li>
-        </ul>
-    </nav>
-    <main>
-        <div class="flexbox a">
-            <img src="../bilder/kuerbissuppe.jpeg">
-            <div class="portionen">
-                <form>
-                    <label for="portionen">Portionen:</label>
-                    <input type="number" id="portionen" name="portionen" min="1" max="10" value="6">
-                    <input type="submit" value="Berechnen">
-                </form>
-                <div class="zutaten">
-                    <h3>Zutaten:</h3>
-                    <div class="flexbox b">
-                        <ul class="flexitem c">
-                            <li><span data-weight>600</span> g</li>
-                            <li><span data-count>3</span></li>
-                            <li><span data-volume>500</span> ml</li>
-                            <li><span data-volume>300</span> ml</li>
-                            <li><br></li>
-                            <li><br></li>
-                            <li><br></li>
-                            <li><br></li>
-                        </ul>
-                        <ul class="flexitem d">
-                            <li>Kürbis</li>
-                            <li>Kartoffeln</li>
-                            <li>Gemüsebrühe</li>
-                            <li>Sahne</li>
-                            <li>Salz</li>
-                            <li>Pfeffer</li>
-                            <li>Muskatnuss</li>
-                            <li>Petersilie</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="kochmodus-container">
-                <span>Kochmodus:</span>
-                <div id="kochmodusToggle" class="kochmodus-toggle" onclick="toggleKochmodus()">
-                    <div class="toggle-indicator"></div>
-                </div>
-            </div>
+    <header class="kopf">
+        <div class="kopf-text">
+            <a class="zurueck" href="../index.html">← Alle Rezepte</a>
+            <h1>Kürbissuppe</h1>
+            <dl class="zeiten">
+                <div><dt>Arbeitszeit</dt><dd>ca. 15 Minuten</dd></div>
+                <div><dt>Kochzeit</dt><dd>ca. 20 Minuten</dd></div>
+                <div><dt>Gesamtzeit</dt><dd>ca. 35 Minuten</dd></div>
+                <div><dt>Schwierigkeit</dt><dd>einfach</dd></div>
+            </dl>
         </div>
-        <div class="zubereitung">
-            <h3>Zubereitung:</h3>
-            <ol>
-                <li>Den <strong>Kürbis</strong> und <strong><span data-count>3</span> Kartoffeln</strong> schälen und in Würfel schneiden.</li>
+        <img src="../bilder/kuerbissuppe.jpeg" alt="Kürbissuppe">
+    </header>
+
+    <main class="rezept">
+        <section class="zutaten-spalte">
+            <h2>Zutaten</h2>
+            <form class="portionen">
+                <label for="portionen">Portionen</label>
+                <div>
+                    <button type="button" aria-label="Eine Portion weniger">−</button>
+                    <input type="number" id="portionen" min="1" max="20" value="6" autocomplete="off">
+                    <button type="button" aria-label="Eine Portion mehr">+</button>
+                </div>
+            </form>
+            <ul class="zutaten">
+                <li><span class="menge"><span data-weight>600</span> g</span> <span>Kürbis</span></li>
+                <li><span class="menge"><span data-count>3</span></span> <span><span data-ein="Kartoffel" data-mehr="Kartoffeln">Kartoffeln</span></span></li>
+                <li><span class="menge"><span data-volume>500</span> ml</span> <span>Gemüsebrühe</span></li>
+                <li><span class="menge"><span data-volume>300</span> ml</span> <span>Sahne</span></li>
+                <li><span class="menge"></span> <span>Salz</span></li>
+                <li><span class="menge"></span> <span>Pfeffer</span></li>
+                <li><span class="menge"></span> <span>Muskatnuss</span></li>
+                <li><span class="menge"></span> <span>Petersilie</span></li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="zubereitung-kopf">
+                <h2>Zubereitung</h2>
+                <button type="button" class="kochmodus" role="switch" aria-checked="false">Kochmodus <i></i></button>
+            </div>
+            <p class="kochmodus-hinweis" role="status" hidden></p>
+            <ol class="schritte">
+                <li>Den <strong>Kürbis</strong> und <strong><span data-count>3</span> <span data-ein="Kartoffel" data-mehr="Kartoffeln">Kartoffeln</span></strong> schälen und in Würfel schneiden.</li>
                 <li><strong>Kürbis</strong> und <strong>Kartoffeln</strong> knapp mit <strong>Gemüsebrühe</strong> bedecken und <strong>20 Minuten</strong> kochen.</li>
                 <li>Suppe pürieren und <strong><span data-volume>300</span> ml Sahne</strong> hinzufügen.</li>
                 <li>Mit <strong>Salz</strong>, <strong>Pfeffer</strong>, <strong>Muskatnuss</strong> und <strong>Petersilie</strong> abschmecken.</li>
             </ol>
-        </div>
+        </section>
     </main>
-</body> 
+
+    <footer><a class="zurueck" href="../index.html">← Alle Rezepte</a></footer>
+</body>
 </html>

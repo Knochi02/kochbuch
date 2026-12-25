@@ -1,69 +1,68 @@
 <!DOCTYPE html>
-<html>
+<html lang="de">
 <head>
-    <title>Käse-Lauchsuppe</title>
-    <link rel="stylesheet" type="text/css" href="../einzelrezepte.css">
-    <meta charset="utf-8" lang="de" name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Käse-Lauch-Suppe – Kochbuch</title>
+    <meta name="description" content="Rezept für Käse-Lauch-Suppe: Zutaten zum Umrechnen und Zubereitung Schritt für Schritt.">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../rezepte.css">
+    <link rel="stylesheet" href="../einzelrezepte.css">
     <script src="../rezepte.js" defer></script>
 </head>
 <body>
-    <header><h1>Käse-Lauch-Suppe</h1></header>
-    <nav>
-        <ul>
-            <li><a href="../index.html">Zurück</a></li>
-        </ul>
-    </nav>
-    <main>
-        <div class="flexbox a">
-            <img src="../bilder/kaese-lauch-suppe.webp">
-            <div class="portionen">
-                <form>
-                    <label for="portionen">Portionen:</label>
-                    <input type="number" id="portionen" name="portionen" min="1" max="10" value="4">
-                    <input type="submit" value="Berechnen">
-                </form>
-                <div class="zutaten">
-                    <h3>Zutaten:</h3>
-                    <div class="flexbox b">
-                        <ul class="flexitem c">
-                            <li><span data-count>2</span> Stangen</li>
-                            <li><span data-count>1</span> </li>
-                            <li><span data-weight>200</span> g</li>
-                            <li><span data-volume>1</span> Liter</li>
-                            <li><span data-count>2</span>-<span data-count>3</span> El</li>
-                            <li><br></li>
-                            <li><br></li>
-                            <li><br></li>
-                        </ul>
-                        <ul class="flexitem d">
-                            <li>Lauch</li>
-                            <li>Zwiebeln</li>
-                            <li>Schmelzkäse</li>
-                            <li>Gemüsebrühe</li>
-                            <li>Butter</li>
-                            <li>Salz</li>
-                            <li>Pfeffer</li>
-                            <li>Muskatnuss</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="kochmodus-container">
-                <span>Kochmodus:</span>
-                <div id="kochmodusToggle" class="kochmodus-toggle" onclick="toggleKochmodus()">
-                    <div class="toggle-indicator"></div>
-                </div>
-            </div>
+    <header class="kopf">
+        <div class="kopf-text">
+            <a class="zurueck" href="../index.html">← Alle Rezepte</a>
+            <h1>Käse-Lauch-Suppe</h1>
+            <dl class="zeiten">
+                <div><dt>Arbeitszeit</dt><dd>ca. 15 Minuten</dd></div>
+                <div><dt>Kochzeit</dt><dd>ca. 15 Minuten</dd></div>
+                <div><dt>Gesamtzeit</dt><dd>ca. 30 Minuten</dd></div>
+                <div><dt>Schwierigkeit</dt><dd>einfach</dd></div>
+            </dl>
         </div>
-        <div class="zubereitung">
-            <h3>Zubereitung:</h3>
-            <ol>
-                <li><strong><span data-count>1</span> Zwiebeln</strong> abziehen und schneiden. <strong><span data-count>2</span> Stangen Lauch</strong> waschen und in Ringe schneiden.</li>
-                <li><strong><span data-count>2</span>-<span data-count>3</span> El Butter</strong> in einem Topf erhitzen und die <strong>Zwiebeln</strong> darin glasig dünsten. <strong>Lauchringe</strong> hinzufügen und kurz mitdünsten.</li>
+        <img src="../bilder/kaese-lauch-suppe.webp" alt="Käse-Lauch-Suppe">
+    </header>
+
+    <main class="rezept">
+        <section class="zutaten-spalte">
+            <h2>Zutaten</h2>
+            <form class="portionen">
+                <label for="portionen">Portionen</label>
+                <div>
+                    <button type="button" aria-label="Eine Portion weniger">−</button>
+                    <input type="number" id="portionen" min="1" max="20" value="4" autocomplete="off">
+                    <button type="button" aria-label="Eine Portion mehr">+</button>
+                </div>
+            </form>
+            <ul class="zutaten">
+                <li><span class="menge"><span data-count>2</span> <span data-ein="Stange" data-mehr="Stangen">Stangen</span></span> <span>Lauch</span></li>
+                <li><span class="menge"><span data-count>1</span></span> <span><span data-ein="Zwiebel" data-mehr="Zwiebeln">Zwiebel</span></span></li>
+                <li><span class="menge"><span data-weight>200</span> g</span> <span>Schmelzkäse</span></li>
+                <li><span class="menge"><span data-volume>1</span> Liter</span> <span>Gemüsebrühe</span></li>
+                <li><span class="menge"><span data-count>2</span>–<span data-count>3</span> EL</span> <span>Butter</span></li>
+                <li><span class="menge"></span> <span>Salz</span></li>
+                <li><span class="menge"></span> <span>Pfeffer</span></li>
+                <li><span class="menge"></span> <span>Muskatnuss</span></li>
+            </ul>
+        </section>
+
+        <section>
+            <div class="zubereitung-kopf">
+                <h2>Zubereitung</h2>
+                <button type="button" class="kochmodus" role="switch" aria-checked="false">Kochmodus <i></i></button>
+            </div>
+            <p class="kochmodus-hinweis" role="status" hidden></p>
+            <ol class="schritte">
+                <li><strong><span data-count>1</span> <span data-ein="Zwiebel" data-mehr="Zwiebeln">Zwiebel</span></strong> abziehen und schneiden. <strong><span data-count>2</span> <span data-ein="Stange" data-mehr="Stangen">Stangen</span> Lauch</strong> waschen und in Ringe schneiden.</li>
+                <li><strong><span data-count>2</span>–<span data-count>3</span> EL Butter</strong> in einem Topf erhitzen und die <strong>Zwiebeln</strong> darin glasig dünsten. <strong>Lauchringe</strong> hinzufügen und kurz mitdünsten.</li>
                 <li><strong><span data-volume>1</span> Liter Gemüsebrühe</strong> aufgießen und <strong>15 Minuten</strong> leicht köcheln lassen.</li>
                 <li><strong><span data-weight>200</span> g Schmelzkäse</strong> in die Suppe geben. Mit <strong>Salz</strong>, <strong>Pfeffer</strong> und <strong>Muskatnuss</strong> abschmecken.</li>
             </ol>
-        </div>
+        </section>
     </main>
-</body>             
+
+    <footer><a class="zurueck" href="../index.html">← Alle Rezepte</a></footer>
+</body>
 </html>
