@@ -1,0 +1,16 @@
+{
+    "name": "Kochbuch",
+    "short_name": "Kochbuch",
+    "description": "Suppen, Brote, Soßen und mehr: Rezepte mit umrechenbaren Portionen und Kochmodus.",
+    "lang": "de",
+    "start_url": "index.html",
+    "scope": "./",
+    "display": "standalone",
+    "background_color": "#ffb91f",
+    "theme_color": "#ffb91f",
+    "icons": [
+        { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+        { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    ]
+}

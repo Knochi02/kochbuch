@@ -294,3 +294,76 @@ footer {
         scroll-behavior: auto !important;
     }
 }
+
+/* ---------- Meldung "Kochbuch als App" ---------- */
+
+.app-meldung {
+    position: fixed;
+    z-index: 10;
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 520px;
+    margin-inline: auto;
+    padding: 12px 6px 12px 14px;
+    border-radius: 18px;
+    background: #34122b;
+    color: #fff;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.18), 0 10px 30px rgb(0 0 0 / 0.35);
+}
+
+.app-meldung img {
+    flex: none;
+    width: 52px;
+    height: 52px;
+}
+
+.app-meldung div {
+    flex: 1;
+}
+
+.app-meldung p {
+    margin: 2px 0 0;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.app-meldung svg {
+    vertical-align: -4px;
+}
+
+.app-meldung button {
+    flex: none;
+    min-height: 44px;
+    border: 0;
+    border-radius: 22px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.app-meldung .ja {
+    padding: 0 16px;
+    background: #ffb91f;
+    color: #34122b;
+}
+
+.app-meldung .zu {
+    width: 44px;
+    background: none;
+    font-size: 26px;
+    line-height: 1;
+}
+
+/* Beim Kochen und Drucken nicht stören */
+body.kocht .app-meldung {
+    display: none;
+}
+
+@media print {
+    .app-meldung {
+        display: none;
+    }
+}
